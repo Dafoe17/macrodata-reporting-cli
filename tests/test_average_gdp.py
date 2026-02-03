@@ -1,5 +1,6 @@
 from src.reports import AverageGDPReport
 
+
 def test_average_gdp_report(sample_records):
     report = AverageGDPReport()
     result = report.generate(sample_records)

@@ -9,12 +9,8 @@ logger = setup_logger("cli")
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--files", nargs="+", required=True, help="CSV file paths"
-    )
-    parser.add_argument(
-        "--report", required=True, help="Report name"
-    )
+    parser.add_argument("--files", nargs="+", required=True, help="CSV file paths")
+    parser.add_argument("--report", required=True, help="Report name")
     args = parser.parse_args()
 
     report_class = REPORTS.get(args.report)
@@ -33,7 +29,9 @@ def main():
 
     report = report_class()
     table = report.generate(records)
-    table = [(i+1, country, f"{float(gdp):,.2f}") for i, (country, gdp) in enumerate(table)]
+    table = [
+        (i + 1, country, f"{float(gdp):,.2f}") for i, (country, gdp) in enumerate(table)
+    ]
     headers = [""] + report.headers()
     print(tabulate(table, headers=headers, tablefmt="grid"))
 

@@ -1,6 +1,6 @@
 import pytest
 from src.reader import read_csv_files
-from src.models import EconomicRecord   
+from src.models import EconomicRecord
 
 
 def test_read_example_files(example_csv_files):
@@ -16,6 +16,7 @@ def test_read_example_files(example_csv_files):
 
 def test_file_not_found():
     from pathlib import Path
+
     nonexist_file = Path("examples/nonexistent.csv")
     with pytest.raises(FileNotFoundError):
         read_csv_files([str(nonexist_file)])

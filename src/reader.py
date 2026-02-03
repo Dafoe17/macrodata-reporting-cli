@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import List
 from .models import EconomicRecord
 
+
 def read_csv_files(files: list[str]) -> List[EconomicRecord]:
     records: List[EconomicRecord] = []
 
@@ -11,7 +12,7 @@ def read_csv_files(files: list[str]) -> List[EconomicRecord]:
         if not path.exists():
             raise FileNotFoundError(f"File not found: {file_path}")
 
-        with path.open(newline='', encoding='utf-8') as csvfile:
+        with path.open(newline="", encoding="utf-8") as csvfile:
             reader = csv.DictReader(csvfile)
             for row in reader:
                 record = EconomicRecord(
@@ -22,7 +23,7 @@ def read_csv_files(files: list[str]) -> List[EconomicRecord]:
                     inflation=float(row["inflation"]),
                     unemployment=float(row["unemployment"]),
                     population=int(row["population"]),
-                    continent=row["continent"]
+                    continent=row["continent"],
                 )
                 records.append(record)
     return records

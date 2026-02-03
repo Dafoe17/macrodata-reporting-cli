@@ -1,5 +1,6 @@
 import logging
 
+
 def setup_logger(name: str = "macrodata") -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(logging.INFO)

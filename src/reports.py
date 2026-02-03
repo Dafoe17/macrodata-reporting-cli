@@ -4,6 +4,7 @@ from .models import EconomicRecord
 from collections import defaultdict
 import statistics
 
+
 class BaseReport(ABC):
     name: str
 
